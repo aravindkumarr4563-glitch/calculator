@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Calculator</title>
+    <style>
+
+body {
+    text-align: center;
+    font-family: Arial;
+}
+
+input {
+    width: 200px;
+    height: 40px;
+    font-size: 20px;
+    text-align: right;
+}
+
+button {
+    width: 45px;
+    height: 45px;
+    font-size: 18px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: rgb(3, 16, 20);
+}
+
+</style>
+
+</head>
+<body>
+
+    <h2>Simple Calculator</h2>
+    <input type="text" id="display" readonly>
+    <br>
+
+<button onclick="appendNumber('7')">7</button>
+<button onclick="appendNumber('8')">8</button>
+<button onclick="appendNumber('9')">9</button>
+<button onclick="appendOperator('/')">/</button>
+
+<br><br>
+
+<button onclick="appendNumber('4')">4</button>
+<button onclick="appendNumber('5')">5</button>
+<button onclick="appendNumber('6')">6</button>
+<button onclick="appendOperator('*')">*</button>
+
+<br><br>
+
+<button onclick="appendNumber('1')">1</button>
+<button onclick="appendNumber('2')">2</button>
+<button onclick="appendNumber('3')">3</button>
+<button onclick="appendOperator('-')">-</button>
+
+<br><br>
+
+<button onclick="appendNumber('0')">0</button>
+<button onclick="clearDisplay()">C</button>
+<button onclick="calculate()">=</button>
+<button onclick="appendOperator('+')">+</button>
+
+<br><br>
+<script>
+
+function appendNumber(number) {
+    document.getElementById("display").value += number;
+}
+
+function appendOperator(operator) {
+    document.getElementById("display").value += operator;
+}
+
+function clearDisplay() {
+    document.getElementById("display").value = "";
+}
+
+function calculate() {
+    let result = eval(document.getElementById("display").value);
+    document.getElementById("display").value = result;
+}
+
+</script>
+
+
+</body>
+</html>
